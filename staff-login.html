@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Akses demo petugas dan administrator MyraPharma.">
+  <title>Login Petugas &amp; Admin — MyraPharma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff-login.css">
+  <script src="js/staff-login.js" defer></script>
+</head>
+<body class="staff-login-page">
+  <header class="staff-login-header">
+    <a class="brand" href="index.html" aria-label="MyraPharma, kembali ke beranda">
+      <img class="brand__icon" src="assets/logo.png" alt="" aria-hidden="true">
+      <span class="brand__text">
+        <span class="brand__name">Myra<span>Pharma</span></span>
+        <span class="brand__subtitle">Sistem Rekam Medis</span>
+      </span>
+    </a>
+    <a class="staff-login-home" href="index.html"><span aria-hidden="true">←</span> Beranda</a>
+  </header>
+
+  <main class="staff-login-layout">
+    <section class="staff-login-intro" aria-labelledby="staff-login-intro-title">
+      <span class="staff-login-eyebrow"><span aria-hidden="true">✳</span> PORTAL INTERNAL</span>
+      <h1 id="staff-login-intro-title">Satu akses untuk tim <span>MyraPharma.</span></h1>
+      <p>Masuk ke ruang kerja sesuai peran untuk melihat ringkasan operasional, layanan, dan administrasi.</p>
+      <div class="staff-login-role-list" aria-label="Peran yang tersedia">
+        <span><i aria-hidden="true">A</i> Administrator</span>
+        <span><i aria-hidden="true">D</i> Dokter</span>
+        <span><i aria-hidden="true">Rx</i> Apoteker</span>
+        <span><i aria-hidden="true">Ad</i> Petugas pendaftaran</span>
+      </div>
+      <div class="staff-login-note">
+        <span aria-hidden="true">ⓘ</span>
+        <p><strong>Lingkungan demo lokal</strong><br>Form ini hanya simulasi antarmuka. Akun tidak diverifikasi oleh server dan dashboard demo tidak berisi data nyata.</p>
+      </div>
+    </section>
+
+    <section class="staff-login-card" aria-labelledby="staff-login-title">
+      <div class="staff-login-card__top">
+        <span class="staff-login-card__mark" aria-hidden="true">✳</span>
+        <span class="staff-login-card__badge"><span></span> AKSES DEMO</span>
+      </div>
+      <span class="staff-login-eyebrow">SELAMAT DATANG KEMBALI</span>
+      <h2 id="staff-login-title">Login Petugas &amp; Admin</h2>
+      <p class="staff-login-card__description">Pilih peran dan masukkan akun demo untuk melanjutkan.</p>
+
+      <form id="staff-login-form" novalidate>
+        <label for="staff-role">Masuk sebagai</label>
+        <select id="staff-role" name="role" class="staff-login-input">
+          <option value="admin">Administrator</option>
+          <option value="doctor">Dokter</option>
+          <option value="pharmacist">Apoteker</option>
+          <option value="administration">Petugas pendaftaran</option>
+        </select>
+
+        <label for="staff-username">Nama pengguna</label>
+        <input id="staff-username" name="username" class="staff-login-input" type="text" autocomplete="username" placeholder="Masukkan nama pengguna" required>
+
+        <label for="staff-password">Kata sandi</label>
+        <div class="staff-login-password">
+          <input id="staff-password" name="password" class="staff-login-input" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+          <button class="staff-login-password__toggle" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" data-password-toggle>Tampilkan</button>
+        </div>
+
+        <button class="staff-login-submit" type="submit">Masuk ke dashboard <span aria-hidden="true">↗</span></button>
+        <p class="staff-login-status" id="staff-login-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="staff-login-demo">
+        <div>
+          <strong>Akun demo untuk peran terpilih</strong>
+          <p>Nama pengguna: <code data-demo-username>admin</code><br>Kata sandi: <code data-demo-password>admin123</code></p>
+        </div>
+        <button type="button" class="staff-login-demo__fill" data-fill-demo>Gunakan akun demo</button>
+      </div>
+      <a class="staff-login-patient" href="index.html#patient-login">Pasien? Masuk melalui portal pasien <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="staff-login-footer">© <span data-current-year></span> MyraPharma <span>·</span> Tampilan demo lokal</footer>
+</body>
+</html>

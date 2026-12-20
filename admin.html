@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Dashboard administrator demo lokal MyraPharma.">
+  <title>Dashboard Admin — MyraPharma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/role-dashboard.css">
+  <script src="js/role-dashboard.js" defer></script>
+</head>
+<body class="staff-page">
+  <header class="staff-header">
+    <a class="brand" href="index.html" aria-label="MyraPharma, kembali ke beranda">
+      <img class="brand__icon" src="assets/logo.png" alt="" aria-hidden="true">
+      <span class="brand__text"><span class="brand__name">Myra<span>Pharma</span></span><span class="brand__subtitle">Sistem Rekam Medis</span></span>
+    </a>
+    <div class="staff-header__right">
+      <span class="staff-header__demo">MODE DEMO · DATA CONTOH</span>
+      <div class="staff-header__user"><span class="staff-header__avatar" aria-hidden="true">A</span><span><strong>Administrator</strong><small>Admin sistem</small></span></div>
+    </div>
+  </header>
+  <div class="staff-layout">
+    <aside class="staff-sidebar" aria-label="Navigasi dashboard administrator">
+      <p class="staff-sidebar__label">RUANG KERJA ADMIN</p>
+      <nav>
+        <button type="button" data-dashboard-target="overview" aria-current="page"><span class="staff-sidebar__icon" aria-hidden="true">⌂</span>Dashboard</button>
+        <button type="button" data-dashboard-target="staff-data"><span class="staff-sidebar__icon" aria-hidden="true">♙</span>Manajemen pengguna</button>
+        <button type="button" data-dashboard-target="roles-access"><span class="staff-sidebar__icon" aria-hidden="true">▤</span>Peran &amp; hak akses</button>
+        <button type="button" data-dashboard-target="mfa"><span class="staff-sidebar__icon" aria-hidden="true">✓</span>Pendaftaran MFA</button>
+        <button type="button" data-dashboard-target="activity"><span class="staff-sidebar__icon" aria-hidden="true">◷</span>Log audit</button>
+        <button type="button" data-dashboard-target="security-profile"><span class="staff-sidebar__icon" aria-hidden="true">✓</span>Profil keamanan</button>
+        <details class="staff-nav-group">
+          <summary class="staff-nav-group__summary"><span class="staff-sidebar__icon" aria-hidden="true">▤</span>Data<span class="staff-nav-group__chevron" aria-hidden="true">⌄</span></summary>
+          <div class="staff-nav-submenu">
+            <button type="button" data-dashboard-target="patients">Data Pasien</button>
+            <button type="button" data-dashboard-target="medicine">Data Obat</button>
+          </div>
+        </details>
+        <button type="button" data-dashboard-target="access"><span class="staff-sidebar__icon" aria-hidden="true">♙</span>Akses staf</button>
+        <button type="button" data-dashboard-target="finance"><span class="staff-sidebar__icon" aria-hidden="true">Rp</span>Pencatatan Keuangan</button>
+      </nav>
+      <button class="patient-page__logout patient-sidebar__logout staff-sidebar__logout" type="button" data-staff-logout>
+        <svg class="patient-sidebar__logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 4H5v16h5M10 12h10m-4-4 4 4-4 4" />
+        </svg>
+        Keluar
+      </button>
+    </aside>
+    <main class="staff-main">
+      <section class="staff-view is-entering" data-dashboard-view="overview" aria-labelledby="admin-title">
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">PUSAT KENDALI</span><h1 id="admin-title" tabindex="-1">Dashboard Admin</h1><p>Pantau pengguna, akses, dan aktivitas sistem MyraPharma.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Demo lokal.</strong> Data contoh tidak berasal dari sistem nyata. Aksi hanya mengubah tampilan sementara dan tidak menyimpan perubahan.</span></p>
+        <section class="staff-stat-grid" aria-label="Ringkasan sistem">
+          <article class="staff-stat"><div class="staff-stat__top"><span>Pasien terdaftar</span><span class="staff-stat__icon" aria-hidden="true">♙</span></div><strong>128</strong><span class="staff-stat__note">Data simulasi</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Staf aktif</span><span class="staff-stat__icon" aria-hidden="true">✳</span></div><strong>12</strong><span class="staff-stat__note">Di seluruh unit</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Aktivitas hari ini</span><span class="staff-stat__icon staff-stat__icon--gold" aria-hidden="true">◷</span></div><strong>34</strong><span class="staff-stat__note">Catatan demo</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Perlu ditinjau</span><span class="staff-stat__icon staff-stat__icon--red" aria-hidden="true">!</span></div><strong>2</strong><span class="staff-stat__note">Akses staf contoh</span></article>
+        </section>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Ringkasan operasional</h2><p>Hal yang membutuhkan perhatian admin.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">!</span><div><strong>2 permintaan akses menunggu</strong><small>Dokter dan apoteker · Data simulasi</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">✓</span><div><strong>12 akun staf berstatus aktif</strong><small>Semua unit · Data contoh</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">◷</span><div><strong>34 aktivitas tercatat hari ini</strong><small>Pratinjau aktivitas lokal</small></div></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Akses cepat</h2><p>Buka menu untuk melihat rincian.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">♙</span><div><strong>Akses staf</strong><small>Kelola tinjauan permintaan akses</small></div><button class="staff-action" type="button" data-dashboard-target="access">Buka</button></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">▤</span><div><strong>Data pasien</strong><small>Lihat daftar pasien demo</small></div><button class="staff-action" type="button" data-dashboard-target="patients">Buka</button></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">Rp</span><div><strong>Pencatatan keuangan</strong><small>Ringkasan pemasukan dan pengeluaran</small></div><button class="staff-action" type="button" data-dashboard-target="finance">Buka</button></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">◷</span><div><strong>Aktivitas sistem</strong><small>Lihat catatan aktivitas contoh</small></div><button class="staff-action" type="button" data-dashboard-target="activity">Buka</button></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="staff-view" data-dashboard-view="patients" aria-labelledby="patients-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">DATA MASTER</span><h1 id="patients-title" tabindex="-1">Data Pasien</h1><p>Daftar pasien contoh untuk kebutuhan pratinjau administrator.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data anonim simulasi.</strong> Tidak ada data pasien sungguhan pada tabel ini.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Daftar pasien demo</h2><p>Gunakan kode contoh untuk mencari entri.</p></div><span class="staff-pill">128 data simulasi</span></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="patients-search">Cari kode, layanan, atau status</label><input class="staff-search" id="patients-search" type="search" placeholder="Contoh: PS-001..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>ID / nama demo</th><th>Tanggal terdaftar</th><th>Layanan terakhir</th><th>Status akun</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>PS-001</strong><small>Pasien demo A</small></td><td>12 Des 2026</td><td>Konsultasi umum</td><td><span class="staff-pill" data-row-status>Aktif (demo)</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tinjau</button></td></tr>
+            <tr data-filter-item><td><strong>PS-002</strong><small>Pasien demo B</small></td><td>10 Des 2026</td><td>Kontrol berkala</td><td><span class="staff-pill" data-row-status>Aktif (demo)</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tinjau</button></td></tr>
+            <tr data-filter-item><td><strong>PS-003</strong><small>Pasien demo C</small></td><td>08 Des 2026</td><td>Belum ada</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tinjau</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="staff-data" aria-labelledby="staff-data-title" hidden>
+      <div class="staff-heading"><div><span class="staff-heading__eyebrow">PENGELOLAAN AKUN</span><h1 id="staff-data-title" tabindex="-1">Manajemen pengguna</h1><p>Kelola direktori akun petugas dalam lingkungan demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data staf simulasi.</strong> Perubahan status pada halaman ini tidak memperbarui akun atau hak akses sungguhan.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Direktori petugas</h2><p>Contoh pembagian peran dan unit.</p></div><span class="staff-pill">12 petugas demo</span></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="staff-data-search">Cari nama, peran, atau unit</label><input class="staff-search" id="staff-data-search" type="search" placeholder="Contoh: Apoteker..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Nama petugas</th><th>Peran</th><th>Unit kerja</th><th>Status</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>dr. Dina Pratama</strong></td><td>Dokter</td><td>Poli umum</td><td><span class="staff-pill" data-row-status>Aktif</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Data ditinjau (demo)">Tinjau</button></td></tr>
+            <tr data-filter-item><td><strong>Rafi Setiawan</strong></td><td>Apoteker</td><td>Farmasi</td><td><span class="staff-pill" data-row-status>Aktif</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Data ditinjau (demo)">Tinjau</button></td></tr>
+            <tr data-filter-item><td><strong>Nadia Putri</strong></td><td>Petugas pendaftaran</td><td>Pendaftaran</td><td><span class="staff-pill" data-row-status>Aktif</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Data ditinjau (demo)">Tinjau</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="medicine" aria-labelledby="medicine-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">DATA MASTER</span><h1 id="medicine-title" tabindex="-1">Data Obat</h1><p>Ringkasan katalog dan stok contoh untuk administrator.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data katalog simulasi.</strong> Jumlah stok hanya contoh dan bukan acuan persediaan atau penggunaan obat.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Katalog obat demo</h2><p>Pencarian mencocokkan nama, kategori, dan status.</p></div><span class="staff-pill staff-pill--gold">3 perlu dicek</span></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="medicine-search">Cari nama obat atau kategori</label><input class="staff-search" id="medicine-search" type="search" placeholder="Contoh: vitamin..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Nama obat</th><th>Kategori</th><th>Stok demo</th><th>Pembaruan</th><th>Status</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>Vitamin C 500 mg</strong></td><td>Vitamin</td><td>8 unit</td><td>16 Des 2026</td><td><span class="staff-pill staff-pill--gold">Perlu dicek (demo)</span></td></tr>
+            <tr data-filter-item><td><strong>Vitamin D3 1000 IU</strong></td><td>Vitamin</td><td>42 unit</td><td>17 Des 2026</td><td><span class="staff-pill">Tersedia (demo)</span></td></tr>
+            <tr data-filter-item><td><strong>Paracetamol 500 mg</strong></td><td>Obat bebas</td><td>18 unit</td><td>15 Des 2026</td><td><span class="staff-pill">Tersedia (demo)</span></td></tr>
+            <tr data-filter-item><td><strong>Masker medis</strong></td><td>Perlengkapan</td><td>12 unit</td><td>16 Des 2026</td><td><span class="staff-pill staff-pill--gold">Perlu dicek (demo)</span></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="finance" aria-labelledby="finance-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">LAPORAN ADMINISTRASI</span><h1 id="finance-title" tabindex="-1">Pencatatan Keuangan</h1><p>Pantau ringkasan pemasukan dan pengeluaran menurut periode.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Keuangan simulasi.</strong> Angka di bawah adalah data contoh, bukan laporan transaksi atau saldo aktual.</span></p>
+        <section class="staff-panel">
+          <div class="staff-panel__heading"><div><h2>Ringkasan periode</h2><p>Pilih rentang waktu untuk memperbarui total dan daftar transaksi demo.</p></div>
+            <div class="staff-finance-period"><label for="finance-period">Periode</label><select class="staff-select" id="finance-period" data-finance-period><option value="week">Minggu ini</option><option value="month">Bulan ini</option><option value="year">Tahun ini</option></select></div>
+          </div>
+          <p class="staff-finance-period__label">Menampilkan: <strong data-finance-period-label></strong></p>
+          <section class="staff-stat-grid staff-finance-summary" aria-label="Ringkasan keuangan">
+            <article class="staff-stat"><div class="staff-stat__top"><span>Total pemasukan</span><span class="staff-stat__icon" aria-hidden="true">↗</span></div><strong data-finance-income>Rp 0</strong><span class="staff-stat__note">Transaksi demo</span></article>
+            <article class="staff-stat"><div class="staff-stat__top"><span>Total pengeluaran</span><span class="staff-stat__icon staff-stat__icon--red" aria-hidden="true">↘</span></div><strong class="staff-finance-amount--expense" data-finance-expense>Rp 0</strong><span class="staff-stat__note">Transaksi demo</span></article>
+            <article class="staff-stat"><div class="staff-stat__top"><span>Selisih periode</span><span class="staff-stat__icon staff-stat__icon--gold" aria-hidden="true">＝</span></div><strong data-finance-net>Rp 0</strong><span class="staff-stat__note">Pemasukan − pengeluaran</span></article>
+          </section>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th>Kategori</th><th>Jumlah demo</th></tr></thead><tbody>
+            <tr data-finance-row data-date="2026-12-17" data-type="income" data-amount="3250000"><td>17 Des 2026</td><td><span class="staff-pill">Pemasukan</span></td><td><strong>Penjualan apotek</strong></td><td>Penjualan</td><td class="staff-finance-amount--income">Rp 3.250.000</td></tr>
+            <tr data-finance-row data-date="2026-12-16" data-type="expense" data-amount="1100000"><td>16 Des 2026</td><td><span class="staff-pill staff-pill--red">Pengeluaran</span></td><td><strong>Pembelian persediaan</strong></td><td>Operasional</td><td class="staff-finance-amount--expense">Rp 1.100.000</td></tr>
+            <tr data-finance-row data-date="2026-12-15" data-type="income" data-amount="750000"><td>15 Des 2026</td><td><span class="staff-pill">Pemasukan</span></td><td><strong>Layanan konsultasi</strong></td><td>Layanan</td><td class="staff-finance-amount--income">Rp 750.000</td></tr>
+            <tr data-finance-row data-date="2026-12-14" data-type="expense" data-amount="450000"><td>14 Des 2026</td><td><span class="staff-pill staff-pill--red">Pengeluaran</span></td><td><strong>Biaya operasional</strong></td><td>Operasional</td><td class="staff-finance-amount--expense">Rp 450.000</td></tr>
+            <tr data-finance-row data-date="2026-12-10" data-type="income" data-amount="2100000"><td>10 Des 2026</td><td><span class="staff-pill">Pemasukan</span></td><td><strong>Penjualan apotek</strong></td><td>Penjualan</td><td class="staff-finance-amount--income">Rp 2.100.000</td></tr>
+            <tr data-finance-row data-date="2026-11-25" data-type="expense" data-amount="800000"><td>25 Nov 2026</td><td><span class="staff-pill staff-pill--red">Pengeluaran</span></td><td><strong>Pembelian persediaan</strong></td><td>Operasional</td><td class="staff-finance-amount--expense">Rp 800.000</td></tr>
+            <tr data-finance-row data-date="2026-11-10" data-type="income" data-amount="1950000"><td>10 Nov 2026</td><td><span class="staff-pill">Pemasukan</span></td><td><strong>Penjualan apotek</strong></td><td>Penjualan</td><td class="staff-finance-amount--income">Rp 1.950.000</td></tr>
+            <tr data-finance-row data-date="2026-08-03" data-type="income" data-amount="2700000"><td>03 Agu 2026</td><td><span class="staff-pill">Pemasukan</span></td><td><strong>Penjualan apotek</strong></td><td>Penjualan</td><td class="staff-finance-amount--income">Rp 2.700.000</td></tr>
+            <tr data-finance-row data-date="2026-04-15" data-type="expense" data-amount="650000"><td>15 Apr 2026</td><td><span class="staff-pill staff-pill--red">Pengeluaran</span></td><td><strong>Perawatan sarana</strong></td><td>Operasional</td><td class="staff-finance-amount--expense">Rp 650.000</td></tr>
+            <tr data-finance-row data-date="2026-02-11" data-type="income" data-amount="2400000"><td>11 Feb 2026</td><td><span class="staff-pill">Pemasukan</span></td><td><strong>Layanan konsultasi</strong></td><td>Layanan</td><td class="staff-finance-amount--income">Rp 2.400.000</td></tr>
+          </tbody></table><p class="staff-empty staff-finance-empty" data-finance-empty hidden>Tidak ada transaksi pada periode ini.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="roles-access" aria-labelledby="roles-access-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">KONTROL AKSES</span><h1 id="roles-access-title" tabindex="-1">Peran &amp; hak akses</h1><p>Ringkasan cakupan akses tiap role pada demo MyraPharma.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Hak akses simulasi.</strong> Tabel ini hanya contoh tampilan; tidak mengatur izin atau akses sistem nyata.</span></p>
+        <section class="staff-panel">
+          <div class="staff-panel__heading"><div><h2>Matriks peran</h2><p>Gunakan prinsip akses sesuai tugas dalam implementasi sebenarnya.</p></div></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Peran</th><th>Cakupan menu demo</th><th>Status</th></tr></thead><tbody>
+            <tr><td><strong>Administrator</strong></td><td>Pengguna, peran, MFA, audit, keamanan</td><td><span class="staff-pill">Aktif (demo)</span></td></tr>
+            <tr><td><strong>Dokter</strong></td><td>RME pasien, input RME, kunci RSA</td><td><span class="staff-pill">Aktif (demo)</span></td></tr>
+            <tr><td><strong>Apoteker</strong></td><td>Resep masuk, dispensing, stok obat</td><td><span class="staff-pill">Aktif (demo)</span></td></tr>
+            <tr><td><strong>Petugas pendaftaran</strong></td><td>Pendaftaran pasien, antrean, bantuan akses</td><td><span class="staff-pill">Aktif (demo)</span></td></tr>
+            <tr><td><strong>Pasien</strong></td><td>Riwayat medis dan informasi akun sendiri</td><td><span class="staff-pill">Aktif (demo)</span></td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="mfa" aria-labelledby="mfa-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">AUTENTIKASI</span><h1 id="mfa-title" tabindex="-1">Pendaftaran MFA</h1><p>Pratinjau status autentikasi multifaktor untuk akun demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Simulasi lokal.</strong> Tombol hanya mengubah tampilan halaman ini. Tidak ada faktor autentikasi yang didaftarkan atau disimpan.</span></p>
+        <section class="staff-panel">
+          <div class="staff-panel__heading"><div><h2>Status pendaftaran MFA</h2><p>Contoh akun staf yang dapat ditinjau administrator.</p></div></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Nama pengguna</th><th>Peran</th><th>Status MFA</th><th>Aksi demo</th></tr></thead><tbody>
+            <tr data-filter-item><td><strong>admin</strong></td><td>Administrator</td><td><span class="staff-pill staff-pill--gold" data-row-status>Belum didaftarkan</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Terdaftar (demo)" data-complete-label="Tercatat (demo)">Daftarkan (demo)</button></td></tr>
+            <tr data-filter-item><td><strong>dokter</strong></td><td>Dokter</td><td><span class="staff-pill" data-row-status>Terdaftar (demo)</span></td><td><button class="staff-action" type="button" disabled>Sudah terdaftar</button></td></tr>
+            <tr data-filter-item><td><strong>apoteker</strong></td><td>Apoteker</td><td><span class="staff-pill staff-pill--gold" data-row-status>Belum didaftarkan</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Terdaftar (demo)" data-complete-label="Tercatat (demo)">Daftarkan (demo)</button></td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="security-profile" aria-labelledby="security-profile-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">KEAMANAN AKUN</span><h1 id="security-profile-title" tabindex="-1">Profil keamanan</h1><p>Ringkasan keamanan akun administrator demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Informasi demo.</strong> Pengaturan di sini tidak mengubah keamanan akun atau sesi sungguhan.</span></p>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Perlindungan akun</h2><p>Status ringkasan akun administrator.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">✓</span><div><strong>Kata sandi</strong><small>Aktif pada akun demo</small></div><span class="staff-pill">Aktif</span></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">M</span><div><strong>Autentikasi MFA</strong><small>Belum dikaitkan dengan layanan autentikasi</small></div><span class="staff-pill staff-pill--gold">Demo</span></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Sesi akun</h2><p>Informasi sesi lokal saat ini.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">⌂</span><div><strong>Sesi browser saat ini</strong><small>Hanya tampilan demo lokal</small></div><span class="staff-pill">Aktif</span></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">↗</span><div><strong>Perangkat lain</strong><small>Tidak ada data perangkat nyata</small></div><span class="staff-pill">—</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="staff-view" data-dashboard-view="access" aria-labelledby="access-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">PENGELOLAAN AKUN</span><h1 id="access-title" tabindex="-1">Akses staf</h1><p>Tinjau permintaan dan pantau akun staf demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Simulasi akses.</strong> Tombol di bawah tidak membuat atau mengubah akun sungguhan.</span></p>
+        <section class="staff-panel" aria-labelledby="access-requests-title">
+          <div class="staff-panel__heading"><div><h2 id="access-requests-title">Permintaan akses</h2><p>Permintaan contoh untuk alur administrator.</p></div><span class="staff-pill staff-pill--gold">2 menunggu</span></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="access-search">Cari nama, peran, atau unit</label><input class="staff-search" id="access-search" type="search" placeholder="Contoh: Dokter..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Nama / Peran</th><th>Unit</th><th>Tanggal permintaan</th><th>Status</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>dr. Dina Pratama</strong><small>Dokter</small></td><td>Poli umum</td><td>17 Des 2026</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)" data-complete-label="Ditinjau (demo)">Tinjau</button></td></tr>
+            <tr data-filter-item><td><strong>Rafi Setiawan</strong><small>Apoteker</small></td><td>Farmasi</td><td>17 Des 2026</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)" data-complete-label="Ditinjau (demo)">Tinjau</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Direktori staf</h2><p>Ringkasan akun contoh yang telah aktif.</p></div></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Nama</th><th>Peran</th><th>Unit</th><th>Status</th></tr></thead><tbody>
+            <tr><td><strong>Nadia Putri</strong></td><td>Petugas pendaftaran</td><td>Pendaftaran</td><td><span class="staff-pill">Aktif (demo)</span></td></tr>
+            <tr><td><strong>dr. Dina Pratama</strong></td><td>Dokter</td><td>Poli umum</td><td><span class="staff-pill">Aktif (demo)</span></td></tr>
+            <tr><td><strong>Rafi Setiawan</strong></td><td>Apoteker</td><td>Farmasi</td><td><span class="staff-pill">Aktif (demo)</span></td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="activity" aria-labelledby="activity-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">PEMANTAUAN SISTEM</span><h1 id="activity-title" tabindex="-1">Log audit</h1><p>Lihat rangkuman kegiatan operasional contoh.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Pratinjau aktivitas.</strong> Catatan pada halaman ini bukan log audit sungguhan dan tidak digunakan untuk pelacakan pengguna.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Log audit demo</h2><p>Gunakan pencarian untuk menemukan kegiatan berdasarkan jenis atau pengguna.</p></div></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="activity-search">Cari aktivitas</label><input class="staff-search" id="activity-search" type="search" placeholder="Cari kegiatan atau pengguna..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Waktu</th><th>Aktivitas</th><th>Pengguna</th><th>Modul</th><th>Status</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td>09.42</td><td><strong>Data staf diperbarui</strong></td><td>Administrator</td><td>Akun</td><td><span class="staff-pill">Berhasil (demo)</span></td></tr>
+            <tr data-filter-item><td>09.15</td><td><strong>Pasien demo ditambahkan</strong></td><td>Nadia Putri</td><td>Pendaftaran</td><td><span class="staff-pill">Berhasil (demo)</span></td></tr>
+            <tr data-filter-item><td>08.50</td><td><strong>Ringkasan sistem dibuka</strong></td><td>Administrator</td><td>Dashboard</td><td><span class="staff-pill">Tercatat (demo)</span></td></tr>
+            <tr data-filter-item><td>08.25</td><td><strong>Permintaan akses dikirim</strong></td><td>dr. Dina Pratama</td><td>Akses staf</td><td><span class="staff-pill staff-pill--gold">Menunggu (demo)</span></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

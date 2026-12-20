@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Dashboard apoteker demo lokal MyraPharma.">
+  <title>Dashboard Apoteker — MyraPharma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/role-dashboard.css">
+  <script src="js/role-dashboard.js" defer></script>
+</head>
+<body class="staff-page">
+  <header class="staff-header">
+    <a class="brand" href="index.html" aria-label="MyraPharma, kembali ke beranda">
+      <img class="brand__icon" src="assets/logo.png" alt="" aria-hidden="true">
+      <span class="brand__text"><span class="brand__name">Myra<span>Pharma</span></span><span class="brand__subtitle">Sistem Rekam Medis</span></span>
+    </a>
+    <div class="staff-header__right">
+      <span class="staff-header__demo">MODE DEMO · DATA CONTOH</span>
+      <div class="staff-header__user"><span class="staff-header__avatar" aria-hidden="true">R</span><span><strong>Rafi Setiawan</strong><small>Apoteker</small></span></div>
+    </div>
+  </header>
+  <div class="staff-layout">
+    <aside class="staff-sidebar" aria-label="Navigasi dashboard apoteker">
+      <p class="staff-sidebar__label">RUANG KERJA FARMASI</p>
+      <nav>
+        <button type="button" data-dashboard-target="overview" aria-current="page"><span class="staff-sidebar__icon" aria-hidden="true">⌂</span>Dashboard</button>
+        <button type="button" data-dashboard-target="prescriptions"><span class="staff-sidebar__icon" aria-hidden="true">Rx</span>Resep masuk</button>
+        <button type="button" data-dashboard-target="dispensing-history"><span class="staff-sidebar__icon" aria-hidden="true">✓</span>Riwayat dispensing</button>
+        <button type="button" data-dashboard-target="inventory"><span class="staff-sidebar__icon" aria-hidden="true">▤</span>Stok obat</button>
+        <button type="button" data-dashboard-target="security-profile"><span class="staff-sidebar__icon" aria-hidden="true">✓</span>Profil keamanan</button>
+      </nav>
+      <button class="patient-page__logout patient-sidebar__logout staff-sidebar__logout" type="button" data-staff-logout>
+        <svg class="patient-sidebar__logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 4H5v16h5M10 12h10m-4-4 4 4-4 4" />
+        </svg>
+        Keluar
+      </button>
+    </aside>
+    <main class="staff-main">
+      <section class="staff-view is-entering" data-dashboard-view="overview" aria-labelledby="pharmacist-title">
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">LAYANAN FARMASI</span><h1 id="pharmacist-title" tabindex="-1">Dashboard Apoteker</h1><p>Pantau antrean resep dan persediaan contoh.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data simulasi.</strong> Status resep dan stok hanya contoh. Aksi tidak memproses resep atau memperbarui persediaan sungguhan.</span></p>
+        <section class="staff-stat-grid" aria-label="Ringkasan farmasi">
+          <article class="staff-stat"><div class="staff-stat__top"><span>Resep menunggu</span><span class="staff-stat__icon staff-stat__icon--gold" aria-hidden="true">Rx</span></div><strong>7</strong><span class="staff-stat__note">Perlu ditinjau apoteker</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Disiapkan hari ini</span><span class="staff-stat__icon" aria-hidden="true">✓</span></div><strong>12</strong><span class="staff-stat__note">Simulasi aktivitas</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Pengingat stok</span><span class="staff-stat__icon staff-stat__icon--red" aria-hidden="true">!</span></div><strong>3</strong><span class="staff-stat__note">Data persediaan demo</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Layanan hari ini</span><span class="staff-stat__icon" aria-hidden="true">♙</span></div><strong>26</strong><span class="staff-stat__note">Jumlah contoh</span></article>
+        </section>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Resep terbaru</h2><p>Ringkasan pekerjaan apoteker demo.</p></div><button class="staff-action" type="button" data-dashboard-target="prescriptions">Buka antrean</button></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">Rx</span><div><strong>RX-104 · Vitamin D3 1000 IU</strong><small>09.12 · Menunggu tinjauan</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">Rx</span><div><strong>RX-109 · Paracetamol 500 mg</strong><small>09.24 · Menunggu tinjauan</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">✓</span><div><strong>RX-112 · Vitamin C 500 mg</strong><small>09.36 · Disiapkan (demo)</small></div></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Pengingat persediaan</h2><p>Contoh pemantauan, bukan stok aktual.</p></div><button class="staff-action" type="button" data-dashboard-target="inventory">Lihat stok</button></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">!</span><div><strong>Vitamin C 500 mg</strong><small>Perlu pengecekan · Simulasi</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">!</span><div><strong>Masker medis</strong><small>Perlu pengecekan · Simulasi</small></div></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="staff-view" data-dashboard-view="prescriptions" aria-labelledby="prescription-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">LAYANAN FARMASI</span><h1 id="prescription-title" tabindex="-1">Antrean resep</h1><p>Tinjau dan pantau status resep demo yang masuk.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data simulasi.</strong> Resep dan identitas pasien hanya contoh. Tombol status tidak menyiapkan atau menyerahkan obat sungguhan.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Daftar resep masuk</h2><p>Ikuti prosedur pemeriksaan resep yang berlaku di luar demo ini.</p></div><span class="staff-pill staff-pill--gold">7 menunggu</span></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="prescription-search">Cari kode, obat, atau status</label><input class="staff-search" id="prescription-search" type="search" placeholder="Contoh: RX-104..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Kode / pasien demo</th><th>Ringkasan item</th><th>Masuk</th><th>Prioritas demo</th><th>Status</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>RX-104</strong><small>Pasien demo A</small></td><td>Vitamin D3 1000 IU</td><td>09.12</td><td>Normal</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Disiapkan (demo)" data-complete-label="Disiapkan (demo)">Tandai siap</button></td></tr>
+            <tr data-filter-item><td><strong>RX-109</strong><small>Pasien demo B</small></td><td>Paracetamol 500 mg</td><td>09.24</td><td>Normal</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Disiapkan (demo)" data-complete-label="Disiapkan (demo)">Tandai siap</button></td></tr>
+            <tr data-filter-item><td><strong>RX-112</strong><small>Pasien demo C</small></td><td>Vitamin C 500 mg</td><td>09.36</td><td>Normal</td><td><span class="staff-pill" data-row-status>Disiapkan</span></td><td><button class="staff-action" type="button" disabled>Sudah siap</button></td></tr>
+            <tr data-filter-item><td><strong>RX-118</strong><small>Pasien demo D</small></td><td>Item demo lain</td><td>09.48</td><td>Normal</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Disiapkan (demo)" data-complete-label="Disiapkan (demo)">Tandai siap</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="inventory" aria-labelledby="inventory-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">PENGELOLAAN FARMASI</span><h1 id="inventory-title" tabindex="-1">Stok obat</h1><p>Pantau contoh jumlah barang dan pengingat pengecekan.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Stok simulasi.</strong> Jumlah tidak mencerminkan persediaan nyata. Aksi hanya menandai baris sebagai ditinjau pada halaman ini.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Daftar persediaan demo</h2><p>Data barang untuk pratinjau tampilan inventaris.</p></div></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="inventory-search">Cari barang atau kategori</label><input class="staff-search" id="inventory-search" type="search" placeholder="Contoh: vitamin..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Nama barang</th><th>Kategori</th><th>Jumlah demo</th><th>Status</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>Vitamin C 500 mg</strong></td><td>Vitamin</td><td>8 unit</td><td><span class="staff-pill staff-pill--gold" data-row-status>Perlu dicek</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tandai ditinjau</button></td></tr>
+            <tr data-filter-item><td><strong>Masker medis</strong></td><td>Perlengkapan</td><td>12 unit</td><td><span class="staff-pill staff-pill--gold" data-row-status>Perlu dicek</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tandai ditinjau</button></td></tr>
+            <tr data-filter-item><td><strong>Vitamin D3 1000 IU</strong></td><td>Vitamin</td><td>42 unit</td><td><span class="staff-pill" data-row-status>Tersedia (demo)</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tandai ditinjau</button></td></tr>
+            <tr data-filter-item><td><strong>Plester luka</strong></td><td>Perlengkapan</td><td>25 unit</td><td><span class="staff-pill" data-row-status>Tersedia (demo)</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tandai ditinjau</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="dispensing-history" aria-labelledby="dispensing-history-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">LAYANAN FARMASI</span><h1 id="dispensing-history-title" tabindex="-1">Riwayat dispensing</h1><p>Daftar contoh resep yang telah disiapkan pada lingkungan demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Riwayat simulasi.</strong> Data ini bukan catatan dispensing nyata dan tidak menjadi petunjuk penggunaan obat.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Resep selesai diproses</h2><p>Riwayat tampilan untuk demonstrasi alur apotek.</p></div><span class="staff-pill">3 data demo</span></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Tanggal / waktu</th><th>Kode resep</th><th>Item demo</th><th>Jumlah demo</th><th>Status</th></tr></thead><tbody>
+            <tr><td>19 Des 2026 · 09.36</td><td><strong>RX-112</strong></td><td>Vitamin C 500 mg</td><td>30 tablet</td><td><span class="staff-pill">Disiapkan (demo)</span></td></tr>
+            <tr><td>18 Des 2026 · 15.10</td><td><strong>RX-097</strong></td><td>Plester luka</td><td>1 paket</td><td><span class="staff-pill">Selesai (demo)</span></td></tr>
+            <tr><td>17 Des 2026 · 11.20</td><td><strong>RX-083</strong></td><td>Vitamin D3 1000 IU</td><td>30 tablet</td><td><span class="staff-pill">Selesai (demo)</span></td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="security-profile" aria-labelledby="pharmacist-security-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">KEAMANAN AKUN</span><h1 id="pharmacist-security-title" tabindex="-1">Profil keamanan</h1><p>Ringkasan pengaturan akun apoteker demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Profil demo.</strong> Informasi ini tidak mengatur autentikasi atau sesi sungguhan.</span></p>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Perlindungan akun</h2><p>Status autentikasi pada contoh ini.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">✓</span><div><strong>Kata sandi</strong><small>Akun apoteker demo</small></div><span class="staff-pill">Aktif</span></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">M</span><div><strong>MFA</strong><small>Belum terhubung ke autentikasi nyata</small></div><span class="staff-pill staff-pill--gold">Demo</span></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Sesi akun</h2><p>Informasi perangkat hanya contoh.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">⌂</span><div><strong>Browser saat ini</strong><small>Sesi lokal demo</small></div><span class="staff-pill">Aktif</span></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">↗</span><div><strong>Perangkat lain</strong><small>Tidak ada data perangkat nyata</small></div><span class="staff-pill">—</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

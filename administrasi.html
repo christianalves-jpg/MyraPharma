@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Dashboard petugas pendaftaran demo lokal MyraPharma.">
+  <title>Dashboard Petugas Pendaftaran — MyraPharma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/role-dashboard.css">
+  <script src="js/role-dashboard.js" defer></script>
+</head>
+<body class="staff-page">
+  <header class="staff-header">
+    <a class="brand" href="index.html" aria-label="MyraPharma, kembali ke beranda">
+      <img class="brand__icon" src="assets/logo.png" alt="" aria-hidden="true">
+      <span class="brand__text"><span class="brand__name">Myra<span>Pharma</span></span><span class="brand__subtitle">Sistem Rekam Medis</span></span>
+    </a>
+    <div class="staff-header__right">
+      <span class="staff-header__demo">MODE DEMO · DATA CONTOH</span>
+      <div class="staff-header__user"><span class="staff-header__avatar" aria-hidden="true">N</span><span><strong>Nadia Putri</strong><small>Petugas pendaftaran</small></span></div>
+    </div>
+  </header>
+  <div class="staff-layout">
+    <aside class="staff-sidebar" aria-label="Navigasi petugas pendaftaran">
+      <p class="staff-sidebar__label">RUANG KERJA PENDAFTARAN</p>
+      <nav>
+        <button type="button" data-dashboard-target="overview" aria-current="page"><span class="staff-sidebar__icon" aria-hidden="true">⌂</span>Dashboard</button>
+        <button type="button" data-dashboard-target="registrations"><span class="staff-sidebar__icon" aria-hidden="true">♙</span>Pendaftaran pasien</button>
+        <button type="button" data-dashboard-target="queue"><span class="staff-sidebar__icon" aria-hidden="true">☷</span>Antrean</button>
+        <button type="button" data-dashboard-target="schedule"><span class="staff-sidebar__icon" aria-hidden="true">▦</span>Jadwal</button>
+        <button type="button" data-dashboard-target="access-help"><span class="staff-sidebar__icon" aria-hidden="true">?</span>Bantuan akses pasien</button>
+        <button type="button" data-dashboard-target="security-profile"><span class="staff-sidebar__icon" aria-hidden="true">✓</span>Profil keamanan</button>
+      </nav>
+      <button class="patient-page__logout patient-sidebar__logout staff-sidebar__logout" type="button" data-staff-logout>
+        <svg class="patient-sidebar__logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 4H5v16h5M10 12h10m-4-4 4 4-4 4" />
+        </svg>
+        Keluar
+      </button>
+    </aside>
+    <main class="staff-main">
+      <section class="staff-view is-entering" data-dashboard-view="overview" aria-labelledby="administration-title">
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">LAYANAN PENDAFTARAN</span><h1 id="administration-title" tabindex="-1">Dashboard Petugas Pendaftaran</h1><p>Kelola pendaftaran, antrean pasien, dan ringkasan jadwal demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data simulasi.</strong> Informasi pendaftaran bukan data pasien nyata. Aksi hanya memperbarui tampilan sementara di browser.</span></p>
+        <section class="staff-stat-grid" aria-label="Ringkasan administrasi">
+          <article class="staff-stat"><div class="staff-stat__top"><span>Pendaftaran masuk</span><span class="staff-stat__icon staff-stat__icon--gold" aria-hidden="true">＋</span></div><strong>5</strong><span class="staff-stat__note">Data simulasi</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Jadwal hari ini</span><span class="staff-stat__icon" aria-hidden="true">▦</span></div><strong>9</strong><span class="staff-stat__note">Jadwal contoh</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Perlu verifikasi</span><span class="staff-stat__icon staff-stat__icon--red" aria-hidden="true">!</span></div><strong>4</strong><span class="staff-stat__note">Berkas contoh</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Selesai diproses</span><span class="staff-stat__icon" aria-hidden="true">✓</span></div><strong>6</strong><span class="staff-stat__note">Hari ini</span></article>
+        </section>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Pendaftaran terbaru</h2><p>Ikhtisar antrean masuk untuk hari ini.</p></div><button class="staff-action" type="button" data-dashboard-target="registrations">Buka pendaftaran</button></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">＋</span><div><strong>PX-041 · Pasien demo D</strong><small>Konsultasi umum · Perlu verifikasi</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">＋</span><div><strong>PX-044 · Pasien demo E</strong><small>Kontrol berkala · Perlu verifikasi</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">✓</span><div><strong>PX-048 · Pasien demo F</strong><small>Konsultasi umum · Terkonfirmasi</small></div></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Jadwal layanan</h2><p>Agenda singkat unit layanan.</p></div><button class="staff-action" type="button" data-dashboard-target="schedule">Lihat jadwal</button></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">09</span><div><strong>Poli umum</strong><small>09.00–12.00 · 5 slot contoh</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">13</span><div><strong>Konsultasi apoteker</strong><small>13.00–15.00 · 4 slot contoh</small></div></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="staff-view" data-dashboard-view="registrations" aria-labelledby="registration-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">PENDAFTARAN PASIEN</span><h1 id="registration-title" tabindex="-1">Pendaftaran pasien</h1><p>Periksa antrean dan status berkas pendaftaran demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data simulasi.</strong> Kode pasien anonim dan dokumen tidak berasal dari pasien sungguhan. Verifikasi tidak disimpan.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Antrean pendaftaran</h2><p>Gunakan kode demo untuk menemukan data pada tabel.</p></div><span class="staff-pill staff-pill--gold">2 perlu verifikasi</span></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="registration-search">Cari kode, layanan, atau status</label><input class="staff-search" id="registration-search" type="search" placeholder="Contoh: PX-041..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Kode / pasien demo</th><th>Layanan</th><th>Jadwal</th><th>Berkas demo</th><th>Status</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>PX-041</strong><small>Pasien demo D</small></td><td>Konsultasi umum</td><td>10.30</td><td>Formulir contoh</td><td><span class="staff-pill staff-pill--gold" data-row-status>Perlu verifikasi</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Terverifikasi (demo)" data-complete-label="Terverifikasi (demo)">Verifikasi</button></td></tr>
+            <tr data-filter-item><td><strong>PX-044</strong><small>Pasien demo E</small></td><td>Kontrol berkala</td><td>11.00</td><td>Formulir contoh</td><td><span class="staff-pill staff-pill--gold" data-row-status>Perlu verifikasi</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Terverifikasi (demo)" data-complete-label="Terverifikasi (demo)">Verifikasi</button></td></tr>
+            <tr data-filter-item><td><strong>PX-048</strong><small>Pasien demo F</small></td><td>Konsultasi umum</td><td>11.30</td><td>Lengkap (demo)</td><td><span class="staff-pill" data-row-status>Terkonfirmasi</span></td><td><button class="staff-action" type="button" disabled>Siap</button></td></tr>
+            <tr data-filter-item><td><strong>PX-052</strong><small>Pasien demo G</small></td><td>Konsultasi umum</td><td>13.00</td><td>Menunggu (demo)</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tinjau</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Alur pemeriksaan berkas</h2><p>Checklist contoh untuk membantu konsistensi proses.</p></div></div>
+          <div class="staff-activity">
+            <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">1</span><div><strong>Cocokkan kode pendaftaran</strong><small>Gunakan nomor antrean pada halaman demo.</small></div></div>
+            <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">2</span><div><strong>Periksa kelengkapan formulir</strong><small>Dokumen yang tampil hanya placeholder.</small></div></div>
+            <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">3</span><div><strong>Perbarui status antrean</strong><small>Perubahan hanya bersifat sementara di browser.</small></div></div>
+          </div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="schedule" aria-labelledby="schedule-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">PENGATURAN LAYANAN</span><h1 id="schedule-title" tabindex="-1">Jadwal</h1><p>Pantau agenda dan slot layanan contoh.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Jadwal simulasi.</strong> Waktu dan petugas tidak mewakili jadwal operasional sebenarnya.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Agenda layanan</h2><p>Daftar jadwal contoh untuk demonstrasi administrasi.</p></div><span class="staff-pill">9 slot demo</span></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="schedule-search">Cari layanan, petugas, atau status</label><input class="staff-search" id="schedule-search" type="search" placeholder="Contoh: Poli umum..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Waktu</th><th>Unit layanan</th><th>Petugas demo</th><th>Slot</th><th>Status</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td>09.00–12.00</td><td><strong>Poli umum</strong></td><td>dr. Dina Pratama</td><td>5 slot</td><td><span class="staff-pill" data-row-status>Berjalan (demo)</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tinjau</button></td></tr>
+            <tr data-filter-item><td>13.00–15.00</td><td><strong>Konsultasi apoteker</strong></td><td>Rafi Setiawan</td><td>4 slot</td><td><span class="staff-pill staff-pill--gold" data-row-status>Akan datang</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Dikonfirmasi (demo)">Konfirmasi</button></td></tr>
+            <tr data-filter-item><td>15.00–16.00</td><td><strong>Layanan administrasi</strong></td><td>Nadia Putri</td><td>2 slot</td><td><span class="staff-pill staff-pill--gold" data-row-status>Akan datang</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Dikonfirmasi (demo)">Konfirmasi</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="queue" aria-labelledby="registration-queue-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">ANTREAN LAYANAN</span><h1 id="registration-queue-title" tabindex="-1">Antrean</h1><p>Pantau urutan pendaftaran pada jadwal demo hari ini.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Antrean simulasi.</strong> Kode dan jadwal di bawah bukan data pasien atau antrean operasional.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Antrean pendaftaran demo</h2><p>Urutan contoh untuk membantu pratinjau meja pendaftaran.</p></div><span class="staff-pill staff-pill--gold">3 menunggu</span></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Nomor</th><th>Kode demo</th><th>Layanan</th><th>Waktu</th><th>Status</th></tr></thead><tbody>
+            <tr><td><strong>A-014</strong></td><td>PX-041 · Pasien demo D</td><td>Konsultasi umum</td><td>10.30</td><td><span class="staff-pill staff-pill--gold">Menunggu verifikasi</span></td></tr>
+            <tr><td><strong>A-015</strong></td><td>PX-044 · Pasien demo E</td><td>Kontrol berkala</td><td>11.00</td><td><span class="staff-pill staff-pill--gold">Menunggu</span></td></tr>
+            <tr><td><strong>A-016</strong></td><td>PX-048 · Pasien demo F</td><td>Konsultasi umum</td><td>11.30</td><td><span class="staff-pill">Terkonfirmasi (demo)</span></td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="access-help" aria-labelledby="access-help-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">DUKUNGAN PASIEN</span><h1 id="access-help-title" tabindex="-1">Bantuan akses pasien</h1><p>Panduan aman untuk membantu pasien mengakses portal demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Panduan umum.</strong> Halaman ini tidak mengatur ulang kata sandi atau mengirim kode verifikasi.</span></p>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Langkah bantuan</h2><p>Ikuti prosedur internal yang telah disetujui.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">1</span><div><strong>Pastikan identitas sesuai prosedur</strong><small>Gunakan verifikasi resmi; jangan meminta kata sandi atau OTP.</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">2</span><div><strong>Arahkan ke kanal bantuan resmi</strong><small>Jangan mengirim tautan atau kode melalui kanal pribadi.</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">3</span><div><strong>Catat tindak lanjut seperlunya</strong><small>Hindari mencatat kredensial atau data sensitif.</small></div></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Kontak dukungan demo</h2><p>Placeholder untuk informasi bantuan resmi.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">i</span><div><strong>Administrator sistem</strong><small>Hubungi melalui kanal resmi organisasi.</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">!</span><div><strong>Jangan bagikan OTP</strong><small>Petugas tidak perlu mengetahui kata sandi pasien.</small></div></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="staff-view" data-dashboard-view="security-profile" aria-labelledby="registration-security-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">KEAMANAN AKUN</span><h1 id="registration-security-title" tabindex="-1">Profil keamanan</h1><p>Ringkasan pengaturan akun petugas pendaftaran demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Profil demo.</strong> Informasi ini tidak mengatur autentikasi atau sesi sungguhan.</span></p>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Perlindungan akun</h2><p>Status autentikasi pada contoh ini.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">✓</span><div><strong>Kata sandi</strong><small>Akun petugas pendaftaran demo</small></div><span class="staff-pill">Aktif</span></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">M</span><div><strong>MFA</strong><small>Belum terhubung ke autentikasi nyata</small></div><span class="staff-pill staff-pill--gold">Demo</span></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Sesi akun</h2><p>Informasi perangkat hanya contoh.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">⌂</span><div><strong>Browser saat ini</strong><small>Sesi lokal demo</small></div><span class="staff-pill">Aktif</span></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">↗</span><div><strong>Perangkat lain</strong><small>Tidak ada data perangkat nyata</small></div><span class="staff-pill">—</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

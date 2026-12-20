@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Portal pasien demo MyraPharma.">
+  <title>Portal Pasien — MyraPharma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/pasien.js" defer></script>
+</head>
+<body class="patient-page">
+  <header class="patient-page__header">
+    <a class="brand" href="index.html" aria-label="MyraPharma, kembali ke beranda">
+      <img class="brand__icon" src="assets/logo.png" alt="" aria-hidden="true">
+      <span class="brand__text">
+        <span class="brand__name">Myra<span>Pharma</span></span>
+        <span class="brand__subtitle">Sistem Rekam Medis</span>
+      </span>
+    </a>
+    <div class="patient-page__user">
+      <span class="patient-page__avatar" aria-hidden="true">P</span>
+      <span class="patient-page__user-name" id="patient-name">Pasien</span>
+    </div>
+  </header>
+
+  <main class="patient-layout">
+    <aside class="patient-sidebar" aria-label="Navigasi portal pasien">
+      <p class="patient-sidebar__label">MENU PASIEN</p>
+      <nav class="patient-nav">
+        <button class="patient-nav__item" type="button" data-view-target="dashboard" aria-current="page">
+          <span class="patient-nav__icon" aria-hidden="true">⌂</span> Dashboard
+        </button>
+        <button class="patient-nav__item" type="button" data-view-target="records">
+          <span class="patient-nav__icon" aria-hidden="true">▤</span> Riwayat Medis
+        </button>
+        <button class="patient-nav__item" type="button" data-view-target="bpjs">
+          <span class="patient-nav__icon" aria-hidden="true">B</span> Kartu BPJS
+        </button>
+        <button class="patient-nav__item" type="button" data-view-target="account-activity">
+          <span class="patient-nav__icon" aria-hidden="true">◷</span> Aktivitas akun
+        </button>
+        <button class="patient-nav__item" type="button" data-view-target="security-profile">
+          <span class="patient-nav__icon" aria-hidden="true">✓</span> Profil keamanan
+        </button>
+        <details class="patient-nav__group" id="patient-recipe-menu">
+          <summary class="patient-nav__item">
+            <span><span class="patient-nav__icon" aria-hidden="true">Rx</span> Resep</span>
+            <span class="patient-nav__chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="patient-nav__submenu">
+            <button type="button" data-view-target="inbox">Resep Masuk</button>
+            <button type="button" data-view-target="history">Riwayat Resep</button>
+          </div>
+        </details>
+      </nav>
+      <button class="patient-page__logout patient-sidebar__logout" id="patient-logout" type="button">
+        <svg class="patient-sidebar__logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 4H5v16h5M10 12h10m-4-4 4 4-4 4" />
+        </svg>
+        Keluar
+      </button>
+      <div class="patient-sidebar__member">
+        <span class="patient-sidebar__label">ID MEMBER</span>
+        <strong id="patient-member-id"></strong>
+        <span class="patient-sidebar__verified"><span aria-hidden="true">✓</span> Akun demo terverifikasi</span>
+      </div>
+    </aside>
+
+    <div class="patient-main">
+      <section class="patient-view is-entering" data-patient-view="dashboard" aria-labelledby="dashboard-title">
+        <div class="patient-view__heading patient-view__heading--aligned">
+          <div>
+            <span class="patient-view__eyebrow">PORTAL PASIEN</span>
+            <h1 id="dashboard-title">Dashboard</h1>
+            <p>Selamat datang, <strong class="patient-name-inline">Pasien Demo</strong>. Berikut ringkasan akun demo Anda.</p>
+          </div>
+          <div class="patient-main__identity patient-main__identity--aligned">
+            <span class="patient-main__date">Portal Pasien MyraPharma</span>
+            <span class="patient-page__demo-badge"><span aria-hidden="true"></span> DEMO LOKAL</span>
+          </div>
+        </div>
+
+        <div class="patient-stat-grid">
+          <button class="patient-stat-card" type="button" data-view-target="inbox">
+            <span class="patient-stat-card__label">Resep Masuk</span>
+            <strong>2</strong>
+            <span class="patient-stat-card__note">Pilih resep untuk dikirim</span>
+            <span class="patient-stat-card__icon" aria-hidden="true">Rx</span>
+          </button>
+          <button class="patient-stat-card" type="button" data-view-target="records">
+            <span class="patient-stat-card__label">Riwayat Medis</span>
+            <strong>3</strong>
+            <span class="patient-stat-card__note">Hasil tersedia</span>
+            <span class="patient-stat-card__icon" aria-hidden="true">▤</span>
+          </button>
+          <button class="patient-stat-card" type="button" data-view-target="history">
+            <span class="patient-stat-card__label">Riwayat Resep</span>
+            <strong>4</strong>
+            <span class="patient-stat-card__note">Resep tersimpan</span>
+            <span class="patient-stat-card__icon patient-stat-card__icon--red" aria-hidden="true">✓</span>
+          </button>
+          <button class="patient-stat-card" type="button" data-view-target="inbox">
+            <span class="patient-stat-card__label">Resep Baru</span>
+            <strong>1</strong>
+            <span class="patient-stat-card__note">Menunggu dikirim ke apoteker</span>
+            <span class="patient-stat-card__icon patient-stat-card__icon--gold" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="patient-dashboard-panels">
+          <section class="patient-panel patient-dashboard-panel" aria-labelledby="dashboard-records-title">
+            <div class="patient-panel__heading">
+              <div>
+                <span class="patient-view__eyebrow">PEMBARUAN TERBARU</span>
+                <h2 id="dashboard-records-title">Hasil rekam medis</h2>
+              </div>
+              <button class="patient-text-button" type="button" data-view-target="records">Lihat semua <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="patient-dashboard-list">
+              <article class="patient-record-preview">
+                <span class="patient-record-preview__icon" aria-hidden="true">✳</span>
+                <div>
+                  <strong>Pemeriksaan rutin</strong>
+                  <p>12 Desember 2026 <span>·</span> Hasil tersedia</p>
+                </div>
+                <span class="patient-status patient-status--green">Selesai</span>
+              </article>
+              <article class="patient-record-preview">
+                <span class="patient-record-preview__icon patient-result__icon--gold" aria-hidden="true">＋</span>
+                <div>
+                  <strong>Konsultasi kesehatan</strong>
+                  <p>28 November 2026 <span>·</span> Hasil tersedia</p>
+                </div>
+                <span class="patient-status patient-status--green">Selesai</span>
+              </article>
+              <article class="patient-record-preview">
+                <span class="patient-record-preview__icon" aria-hidden="true">✳</span>
+                <div>
+                  <strong>Pemeriksaan tekanan darah</strong>
+                  <p>10 Oktober 2026 <span>·</span> Hasil tersedia</p>
+                </div>
+                <span class="patient-status patient-status--green">Selesai</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="patient-panel patient-dashboard-panel" aria-labelledby="dashboard-prescriptions-title">
+            <div class="patient-panel__heading">
+              <div>
+                <span class="patient-view__eyebrow">AKTIVITAS RESEP</span>
+                <h2 id="dashboard-prescriptions-title">Resep terbaru</h2>
+              </div>
+              <button class="patient-text-button" type="button" data-view-target="inbox">Lihat semua <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="patient-dashboard-list">
+              <article class="patient-dashboard-rx">
+                <span class="patient-record-preview__icon" aria-hidden="true">Rx</span>
+                <div>
+                  <strong>Vitamin D3 1000 IU</strong>
+                  <p>12 Desember 2026</p>
+                </div>
+                <span class="patient-status patient-status--gold">Baru</span>
+              </article>
+              <article class="patient-dashboard-rx">
+                <span class="patient-record-preview__icon patient-result__icon--gold" aria-hidden="true">Rx</span>
+                <div>
+                  <strong>Paracetamol 500 mg</strong>
+                  <p>28 November 2026</p>
+                </div>
+                <span class="patient-status patient-status--green">Diproses</span>
+              </article>
+              <article class="patient-dashboard-rx">
+                <span class="patient-record-preview__icon" aria-hidden="true">Rx</span>
+                <div>
+                  <strong>Vitamin C 500 mg</strong>
+                  <p>10 Oktober 2026</p>
+                </div>
+                <span class="patient-status patient-status--green">Selesai</span>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <p class="patient-demo-notice">Informasi di halaman ini hanya data contoh untuk demo lokal dan bukan rekam medis nyata.</p>
+      </section>
+
+      <section class="patient-view" data-patient-view="records" aria-labelledby="records-title" hidden>
+        <div class="patient-view__heading patient-view__heading--aligned">
+          <div>
+            <span class="patient-view__eyebrow">INFORMASI KESEHATAN</span>
+            <h1 id="records-title">Riwayat Medis</h1>
+            <p>Daftar hasil pemeriksaan pada akun demo.</p>
+          </div>
+          <div class="patient-main__identity patient-main__identity--aligned">
+            <span class="patient-main__date">Portal Pasien MyraPharma</span>
+            <span class="patient-page__demo-badge"><span aria-hidden="true"></span> DEMO LOKAL</span>
+          </div>
+        </div>
+        <div class="patient-panel">
+          <div class="patient-panel__heading">
+            <div><h2>Riwayat pemeriksaan</h2><p class="patient-panel__description">Contoh data pemeriksaan yang tersedia.</p></div>
+            <span class="patient-status patient-status--green">3 hasil</span>
+          </div>
+          <div class="patient-results-list">
+            <article class="patient-result">
+              <div class="patient-result__top"><span class="patient-result__icon" aria-hidden="true">✳</span><span class="patient-status patient-status--green">Selesai</span></div>
+              <h3>Pemeriksaan rutin</h3>
+              <p class="patient-result__date">12 Desember 2026 · Klinik MyraPharma</p>
+              <dl class="patient-result__values">
+                <div><dt>Tekanan darah</dt><dd>118/78 <small>mmHg</small></dd></div>
+                <div><dt>Suhu tubuh</dt><dd>36,7 <small>°C</small></dd></div>
+                <div><dt>Catatan</dt><dd>Kondisi umum baik</dd></div>
+              </dl>
+              <button class="patient-result__button" type="button" data-result-open aria-controls="patient-result-dialog">Lihat hasil <span aria-hidden="true">↗</span></button>
+            </article>
+            <article class="patient-result">
+              <div class="patient-result__top"><span class="patient-result__icon patient-result__icon--gold" aria-hidden="true">＋</span><span class="patient-status patient-status--green">Selesai</span></div>
+              <h3>Konsultasi kesehatan</h3>
+              <p class="patient-result__date">28 November 2026 · Apoteker MyraPharma</p>
+              <p class="patient-result__summary">Konsultasi umum dan edukasi penggunaan obat sesuai petunjuk.</p>
+              <button class="patient-result__button" type="button" data-result-open aria-controls="patient-result-dialog">Lihat hasil <span aria-hidden="true">↗</span></button>
+            </article>
+            <article class="patient-result">
+              <div class="patient-result__top"><span class="patient-result__icon" aria-hidden="true">✳</span><span class="patient-status patient-status--green">Selesai</span></div>
+              <h3>Pemeriksaan tekanan darah</h3>
+              <p class="patient-result__date">10 Oktober 2026 · Klinik MyraPharma</p>
+              <dl class="patient-result__values">
+                <div><dt>Tekanan darah</dt><dd>120/80 <small>mmHg</small></dd></div>
+                <div><dt>Catatan</dt><dd>Hasil simulasi demo</dd></div>
+              </dl>
+              <button class="patient-result__button" type="button" data-result-open aria-controls="patient-result-dialog">Lihat hasil <span aria-hidden="true">↗</span></button>
+            </article>
+          </div>
+        </div>
+        <p class="patient-demo-notice">Hasil di atas adalah data simulasi, bukan saran medis atau catatan kesehatan sungguhan.</p>
+      </section>
+
+      <section class="patient-view" data-patient-view="inbox" aria-labelledby="inbox-title" hidden>
+        <div class="patient-view__heading patient-view__heading--aligned">
+          <div>
+            <span class="patient-view__eyebrow">RESEP</span>
+            <h1 id="inbox-title">Resep Masuk</h1>
+            <p>Pilih resep masuk yang ingin dikirimkan kepada apoteker.</p>
+          </div>
+          <div class="patient-main__identity patient-main__identity--aligned">
+            <span class="patient-main__date">Portal Pasien MyraPharma</span>
+            <span class="patient-page__demo-badge"><span aria-hidden="true"></span> DEMO LOKAL</span>
+          </div>
+        </div>
+        <div class="patient-panel patient-electronic-rx-panel">
+          <div class="patient-panel__heading">
+            <div><h2>Resep Masuk</h2><p class="patient-panel__description">Pilih salah satu resep untuk mencatat pengiriman demo.</p></div>
+            <span class="patient-status patient-status--green">2 resep</span>
+          </div>
+          <div class="patient-rx-list patient-electronic-rx-list">
+            <details class="patient-rx-card" data-electronic-prescription open>
+              <summary><span class="patient-rx-card__mark" aria-hidden="true">Rx</span><span class="patient-rx-card__main"><strong>Resep pemeriksaan rutin</strong><small>12 Desember 2026 · Klinik MyraPharma</small></span><span class="patient-status patient-status--gold" data-prescription-status>Baru</span></summary>
+              <div class="patient-rx-card__detail">
+                <p><strong>Obat:</strong> Vitamin D3 1000 IU</p>
+                <p><strong>Aturan:</strong> 1 kali sehari setelah makan</p>
+                <button class="button button--gold patient-rx-send" type="button" data-prescription-send>Pilih &amp; kirim ke apoteker <span aria-hidden="true">↗</span></button>
+                <p class="patient-rx-send-status" data-prescription-send-status role="status" aria-live="polite"></p>
+              </div>
+            </details>
+            <details class="patient-rx-card" data-electronic-prescription open>
+              <summary><span class="patient-rx-card__mark patient-rx-card__mark--soft" aria-hidden="true">Rx</span><span class="patient-rx-card__main"><strong>Resep konsultasi</strong><small>28 November 2026 · Apoteker MyraPharma</small></span><span class="patient-status patient-status--green" data-prescription-status>Masuk</span></summary>
+              <div class="patient-rx-card__detail">
+                <p><strong>Obat:</strong> Paracetamol 500 mg</p>
+                <p><strong>Aturan:</strong> Sesuai kebutuhan, mengikuti petunjuk kemasan</p>
+                <button class="button button--gold patient-rx-send" type="button" data-prescription-send>Pilih &amp; kirim ke apoteker <span aria-hidden="true">↗</span></button>
+                <p class="patient-rx-send-status" data-prescription-send-status role="status" aria-live="polite"></p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <p class="patient-demo-notice">Data resep adalah contoh. Tombol hanya mencatat simulasi lokal; resep belum dikirim sungguhan ke apotek. Pengiriman nyata memerlukan backend.</p>
+      </section>
+
+      <section class="patient-view" data-patient-view="history" aria-labelledby="history-title" hidden>
+        <div class="patient-view__heading patient-view__heading--aligned">
+          <div>
+            <span class="patient-view__eyebrow">RESEP</span>
+            <h1 id="history-title">Riwayat Resep</h1>
+            <p>Resep demo yang pernah diproses pada akun ini.</p>
+          </div>
+          <div class="patient-main__identity patient-main__identity--aligned">
+            <span class="patient-main__date">Portal Pasien MyraPharma</span>
+            <span class="patient-page__demo-badge"><span aria-hidden="true"></span> DEMO LOKAL</span>
+          </div>
+        </div>
+        <div class="patient-panel">
+          <div class="patient-panel__heading">
+            <div><h2>Riwayat resep</h2><p class="patient-panel__description">Daftar contoh transaksi resep terdahulu.</p></div>
+            <span class="patient-status patient-status--green">4 resep</span>
+          </div>
+          <div class="patient-history-list">
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">Rx</span><div><strong>Vitamin D3 1000 IU</strong><p>12 Desember 2026 · 30 tablet</p></div><span class="patient-status patient-status--green">Selesai</span></article>
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">Rx</span><div><strong>Paracetamol 500 mg</strong><p>28 November 2026 · 10 tablet</p></div><span class="patient-status patient-status--green">Selesai</span></article>
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">Rx</span><div><strong>Vitamin C 500 mg</strong><p>10 Oktober 2026 · 30 tablet</p></div><span class="patient-status patient-status--green">Selesai</span></article>
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">Rx</span><div><strong>Salep kulit demo</strong><p>18 September 2026 · 1 tube</p></div><span class="patient-status patient-status--green">Selesai</span></article>
+          </div>
+        </div>
+        <p class="patient-demo-notice">Riwayat ini merupakan data simulasi dan bukan catatan pembelian atau resep nyata.</p>
+      </section>
+      <section class="patient-view" data-patient-view="bpjs" aria-labelledby="bpjs-title" hidden>
+        <div class="patient-view__heading patient-view__heading--aligned">
+          <div>
+            <span class="patient-view__eyebrow">INFORMASI KEPESERTAAN</span>
+            <h1 id="bpjs-title">Kartu BPJS</h1>
+            <p>Pratinjau kartu kepesertaan untuk akun demo.</p>
+          </div>
+          <div class="patient-main__identity patient-main__identity--aligned">
+            <span class="patient-main__date">Portal Pasien MyraPharma</span>
+            <span class="patient-page__demo-badge"><span aria-hidden="true"></span> DEMO LOKAL</span>
+          </div>
+        </div>
+        <section class="patient-panel">
+          <div class="patient-panel__heading">
+            <div><h2>Informasi kartu</h2><p class="patient-panel__description">Contoh visual, bukan kartu kepesertaan yang sah.</p></div>
+            <span class="patient-status patient-status--gold">Data demo</span>
+          </div>
+          <article class="patient-bpjs-card" aria-label="Kartu BPJS simulasi">
+            <div><span class="patient-bpjs-card__eyebrow">BPJS KESEHATAN</span><strong>MYRAPHARMA · DEMO</strong></div>
+            <span class="patient-bpjs-card__mark" aria-hidden="true">B</span>
+            <p>Nomor peserta</p>
+            <strong class="patient-bpjs-card__number">DEMO ·••• ·••• ·0001</strong>
+            <small>BUKAN KARTU RESMI · TIDAK BERLAKU UNTUK LAYANAN</small>
+          </article>
+          <p class="patient-demo-notice">Data kepesertaan resmi tidak tersedia pada demo ini. Gunakan kanal resmi BPJS Kesehatan untuk memeriksa informasi Anda.</p>
+        </section>
+      </section>
+      <section class="patient-view" data-patient-view="account-activity" aria-labelledby="account-activity-title" hidden>
+        <div class="patient-view__heading patient-view__heading--aligned">
+          <div>
+            <span class="patient-view__eyebrow">RIWAYAT AKUN</span>
+            <h1 id="account-activity-title">Aktivitas akun</h1>
+            <p>Ringkasan aktivitas contoh pada portal pasien.</p>
+          </div>
+          <div class="patient-main__identity patient-main__identity--aligned">
+            <span class="patient-main__date">Portal Pasien MyraPharma</span>
+            <span class="patient-page__demo-badge"><span aria-hidden="true"></span> DEMO LOKAL</span>
+          </div>
+        </div>
+        <section class="patient-panel">
+          <div class="patient-panel__heading">
+            <div><h2>Aktivitas terbaru</h2><p class="patient-panel__description">Daftar ini hanya contoh dan bukan log keamanan aktual.</p></div>
+          </div>
+          <div class="patient-history-list">
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">⌂</span><div><strong>Dashboard dibuka</strong><p>Hari ini · Aktivitas demo lokal</p></div><span class="patient-status patient-status--green">Demo</span></article>
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">▤</span><div><strong>Riwayat medis dilihat</strong><p>19 Desember 2026 · Aktivitas demo lokal</p></div><span class="patient-status patient-status--green">Demo</span></article>
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">Rx</span><div><strong>Resep masuk diperiksa</strong><p>18 Desember 2026 · Aktivitas demo lokal</p></div><span class="patient-status patient-status--green">Demo</span></article>
+          </div>
+        </section>
+      </section>
+      <section class="patient-view" data-patient-view="security-profile" aria-labelledby="patient-security-title" hidden>
+        <div class="patient-view__heading patient-view__heading--aligned">
+          <div>
+            <span class="patient-view__eyebrow">KEAMANAN AKUN</span>
+            <h1 id="patient-security-title">Profil keamanan</h1>
+            <p>Informasi keamanan untuk akun pasien demo.</p>
+          </div>
+          <div class="patient-main__identity patient-main__identity--aligned">
+            <span class="patient-main__date">Portal Pasien MyraPharma</span>
+            <span class="patient-page__demo-badge"><span aria-hidden="true"></span> DEMO LOKAL</span>
+          </div>
+        </div>
+        <section class="patient-panel">
+          <div class="patient-panel__heading">
+            <div><h2>Perlindungan akun</h2><p class="patient-panel__description">Status di bawah tidak mengatur autentikasi sungguhan.</p></div>
+          </div>
+          <div class="patient-history-list">
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">✓</span><div><strong>Kata sandi</strong><p>Kredensial tidak ditampilkan pada portal.</p></div><span class="patient-status patient-status--green">Terlindungi</span></article>
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">M</span><div><strong>Verifikasi tambahan</strong><p>Belum terhubung ke layanan autentikasi nyata.</p></div><span class="patient-status patient-status--gold">Demo</span></article>
+            <article class="patient-history-item"><span class="patient-history-item__icon" aria-hidden="true">!</span><div><strong>Jaga kerahasiaan akun</strong><p>Jangan pernah membagikan kata sandi atau kode OTP.</p></div></article>
+          </div>
+          <p class="patient-demo-notice">Pengaturan keamanan produksi memerlukan layanan autentikasi dan pengelolaan sesi di server.</p>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="patient-result-dialog" id="patient-result-dialog" aria-labelledby="patient-result-dialog-title">
+    <div class="patient-result-dialog__header">
+      <div>
+        <span class="patient-view__eyebrow">DETAIL HASIL REKAM MEDIS</span>
+        <h2 id="patient-result-dialog-title"></h2>
+      </div>
+      <button class="patient-result-dialog__close" id="patient-result-dialog-close" type="button" aria-label="Tutup hasil">×</button>
+    </div>
+    <p class="patient-result-dialog__date" id="patient-result-dialog-date"></p>
+    <div class="patient-result-dialog__content" id="patient-result-dialog-content"></div>
+    <p class="patient-result-dialog__notice">Data ini hanya simulasi lokal dan bukan hasil pemeriksaan medis yang sebenarnya.</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Dashboard dokter demo lokal MyraPharma.">
+  <title>Dashboard Dokter — MyraPharma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/role-dashboard.css">
+  <script src="js/role-dashboard.js" defer></script>
+</head>
+<body class="staff-page">
+  <header class="staff-header">
+    <a class="brand" href="index.html" aria-label="MyraPharma, kembali ke beranda">
+      <img class="brand__icon" src="assets/logo.png" alt="" aria-hidden="true">
+      <span class="brand__text"><span class="brand__name">Myra<span>Pharma</span></span><span class="brand__subtitle">Sistem Rekam Medis</span></span>
+    </a>
+    <div class="staff-header__right">
+      <span class="staff-header__demo">MODE DEMO · DATA CONTOH</span>
+      <div class="staff-header__user"><span class="staff-header__avatar" aria-hidden="true">D</span><span><strong>dr. Dina Pratama</strong><small>Dokter umum</small></span></div>
+    </div>
+  </header>
+  <div class="staff-layout">
+    <aside class="staff-sidebar" aria-label="Navigasi dashboard dokter">
+      <p class="staff-sidebar__label">RUANG KERJA DOKTER</p>
+      <nav>
+        <button type="button" data-dashboard-target="overview" aria-current="page"><span class="staff-sidebar__icon" aria-hidden="true">⌂</span>Dashboard</button>
+        <button type="button" data-dashboard-target="queue"><span class="staff-sidebar__icon" aria-hidden="true">☷</span>Pasien RME</button>
+        <button type="button" data-dashboard-target="rme-input"><span class="staff-sidebar__icon" aria-hidden="true">＋</span>Input RME</button>
+        <button type="button" data-dashboard-target="rsa-keys"><span class="staff-sidebar__icon" aria-hidden="true">K</span>Kunci RSA</button>
+        <button type="button" data-dashboard-target="follow-up"><span class="staff-sidebar__icon" aria-hidden="true">◷</span>Tindak lanjut</button>
+        <button type="button" data-dashboard-target="audit-log"><span class="staff-sidebar__icon" aria-hidden="true">▤</span>Log audit</button>
+        <button type="button" data-dashboard-target="security-profile"><span class="staff-sidebar__icon" aria-hidden="true">✓</span>Profil keamanan</button>
+      </nav>
+      <button class="patient-page__logout patient-sidebar__logout staff-sidebar__logout" type="button" data-staff-logout>
+        <svg class="patient-sidebar__logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 4H5v16h5M10 12h10m-4-4 4 4-4 4" />
+        </svg>
+        Keluar
+      </button>
+    </aside>
+    <main class="staff-main">
+      <section class="staff-view is-entering" data-dashboard-view="overview" aria-labelledby="doctor-title">
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">LAYANAN KLINIS</span><h1 id="doctor-title" tabindex="-1">Dashboard Dokter</h1><p>Ringkasan antrean dan tindak lanjut pasien demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data simulasi.</strong> Daftar ini bukan rekam medis nyata dan tidak digunakan untuk keputusan klinis. Aksi hanya mengubah tampilan sementara.</span></p>
+        <section class="staff-stat-grid" aria-label="Ringkasan layanan dokter">
+          <article class="staff-stat"><div class="staff-stat__top"><span>Antrean hari ini</span><span class="staff-stat__icon" aria-hidden="true">☷</span></div><strong>8</strong><span class="staff-stat__note">Jadwal contoh</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Menunggu</span><span class="staff-stat__icon staff-stat__icon--gold" aria-hidden="true">◷</span></div><strong>3</strong><span class="staff-stat__note">Data simulasi</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Selesai</span><span class="staff-stat__icon" aria-hidden="true">✓</span></div><strong>5</strong><span class="staff-stat__note">Hari ini</span></article>
+          <article class="staff-stat"><div class="staff-stat__top"><span>Tindak lanjut</span><span class="staff-stat__icon staff-stat__icon--red" aria-hidden="true">↗</span></div><strong>2</strong><span class="staff-stat__note">Pengingat contoh</span></article>
+        </section>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Jadwal praktik</h2><p>Agenda demo hari ini.</p></div><span class="staff-pill">3 slot contoh</span></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">09</span><div><strong>PX-014 · Konsultasi umum</strong><small>09.00 · Menunggu</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">09</span><div><strong>PX-021 · Kontrol berkala</strong><small>09.30 · Menunggu</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">10</span><div><strong>PX-036 · Konsultasi umum</strong><small>10.00 · Selesai (demo)</small></div></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Perlu tindak lanjut</h2><p>Pengingat administratif, bukan saran klinis.</p></div><button class="staff-action" type="button" data-dashboard-target="follow-up">Lihat daftar</button></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">◷</span><div><strong>PX-014 · Pengingat kontrol</strong><small>Belum ditinjau · Data simulasi</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">Rx</span><div><strong>PX-021 · Ringkasan kunjungan</strong><small>Menunggu tinjauan · Data simulasi</small></div></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="staff-view" data-dashboard-view="queue" aria-labelledby="queue-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">REKAM MEDIS ELEKTRONIK</span><h1 id="queue-title" tabindex="-1">Pasien RME</h1><p>Daftar pasien dan ringkasan RME untuk demonstrasi.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data simulasi.</strong> Identitas disamarkan dan tidak berisi rekam medis. Aksi tidak menyimpan perubahan.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Daftar pasien RME</h2><p>Gunakan kode demo; data tidak terhubung ke pasien nyata.</p></div><span class="staff-pill staff-pill--gold">4 catatan demo</span></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="queue-search">Cari kode, layanan, atau status</label><input class="staff-search" id="queue-search" type="search" placeholder="Contoh: PX-014..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Kode / pasien demo</th><th>Layanan</th><th>Waktu</th><th>Prioritas demo</th><th>Status</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>PX-014</strong><small>Pasien demo A</small></td><td>Konsultasi umum</td><td>09.00</td><td>Rutin</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Selesai (demo)">Tandai selesai</button></td></tr>
+            <tr data-filter-item><td><strong>PX-021</strong><small>Pasien demo B</small></td><td>Kontrol berkala</td><td>09.30</td><td>Rutin</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Selesai (demo)">Tandai selesai</button></td></tr>
+            <tr data-filter-item><td><strong>PX-036</strong><small>Pasien demo C</small></td><td>Konsultasi umum</td><td>10.00</td><td>Rutin</td><td><span class="staff-pill" data-row-status>Selesai</span></td><td><button class="staff-action" type="button" disabled>Selesai</button></td></tr>
+            <tr data-filter-item><td><strong>PX-042</strong><small>Pasien demo D</small></td><td>Konsultasi umum</td><td>10.30</td><td>Rutin</td><td><span class="staff-pill staff-pill--gold" data-row-status>Menunggu</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Selesai (demo)">Tandai selesai</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="follow-up" aria-labelledby="follow-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">PENGINGAT KERJA</span><h1 id="follow-title" tabindex="-1">Tindak lanjut</h1><p>Pantau pengingat administratif dari kunjungan demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data simulasi.</strong> Catatan di bawah bukan rekomendasi medis dan tidak menggantikan penilaian tenaga kesehatan.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Daftar tindak lanjut</h2><p>Penanda hanya membantu pratinjau alur kerja lokal.</p></div></div>
+          <div class="staff-table-tools staff-table-tools--stacked"><label for="follow-search">Cari kode atau pengingat</label><input class="staff-search" id="follow-search" type="search" placeholder="Contoh: kontrol..." data-dashboard-search></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Kode pasien demo</th><th>Jenis pengingat</th><th>Jadwal</th><th>Status</th><th>Aksi demo</th></tr></thead><tbody data-filter-list>
+            <tr data-filter-item><td><strong>PX-014</strong><small>Pasien demo A</small></td><td>Pengingat kontrol</td><td>24 Des 2026</td><td><span class="staff-pill staff-pill--gold" data-row-status>Belum ditinjau</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tandai ditinjau</button></td></tr>
+            <tr data-filter-item><td><strong>PX-021</strong><small>Pasien demo B</small></td><td>Ringkasan kunjungan</td><td>20 Des 2026</td><td><span class="staff-pill staff-pill--gold" data-row-status>Belum ditinjau</span></td><td><button class="staff-action" type="button" data-demo-action data-status-label="Ditinjau (demo)">Tandai ditinjau</button></td></tr>
+            <tr data-filter-item><td><strong>PX-036</strong><small>Pasien demo C</small></td><td>Dokumentasi kunjungan</td><td>18 Des 2026</td><td><span class="staff-pill" data-row-status>Ditinjau</span></td><td><button class="staff-action" type="button" disabled>Selesai</button></td></tr>
+          </tbody></table><p class="staff-empty" data-filter-empty hidden>Tidak ada data yang cocok.</p></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="rme-input" aria-labelledby="rme-input-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">REKAM MEDIS ELEKTRONIK</span><h1 id="rme-input-title" tabindex="-1">Input RME</h1><p>Formulir pratinjau untuk mencatat ringkasan kunjungan demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Formulir simulasi.</strong> Jangan masukkan data pasien nyata. Pengiriman tidak menyimpan atau memperbarui rekam medis.</span></p>
+        <section class="staff-panel">
+          <div class="staff-panel__heading"><div><h2>Catatan kunjungan demo</h2><p>Gunakan kode dan isi contoh untuk melihat status simulasi.</p></div></div>
+          <form class="staff-form" data-demo-rme-form>
+            <div class="staff-form-grid">
+              <label class="staff-form-field">Kode pasien demo
+                <select class="staff-input" name="patient" required>
+                  <option value="">Pilih pasien demo</option>
+                  <option>PX-014 · Pasien demo A</option>
+                  <option>PX-021 · Pasien demo B</option>
+                  <option>PX-036 · Pasien demo C</option>
+                </select>
+              </label>
+              <label class="staff-form-field">Tanggal kunjungan
+                <input class="staff-input" name="visit-date" type="date" required>
+              </label>
+              <label class="staff-form-field staff-form-field--full">Ringkasan pemeriksaan
+                <textarea class="staff-input staff-textarea" name="summary" placeholder="Contoh ringkasan untuk demonstrasi" required></textarea>
+              </label>
+              <label class="staff-form-field staff-form-field--full">Catatan tindak lanjut (opsional)
+                <textarea class="staff-input staff-textarea" name="follow-up" placeholder="Catatan non-klinis untuk demo"></textarea>
+              </label>
+            </div>
+            <div class="staff-form-actions"><button class="staff-action" type="submit">Pratinjau simpan</button><p class="staff-form-status" data-demo-rme-status role="status" aria-live="polite"></p></div>
+          </form>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="rsa-keys" aria-labelledby="rsa-keys-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">ENKRIPSI</span><h1 id="rsa-keys-title" tabindex="-1">Kunci RSA</h1><p>Informasi status kunci untuk rancangan RME.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Pratinjau antarmuka saja.</strong> Tidak ada kunci RSA yang dibuat, ditampilkan, atau disimpan. Jangan masukkan kunci maupun data pasien nyata.</span></p>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Status kunci</h2><p>Konfigurasi kriptografi belum terhubung ke backend.</p></div><span class="staff-pill staff-pill--gold">Belum aktif</span></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">P</span><div><strong>Kunci publik</strong><small>Belum tersedia pada demo lokal</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">S</span><div><strong>Kunci privat</strong><small>Tidak ditampilkan atau diminta di halaman ini</small></div></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Catatan implementasi</h2><p>Pengelolaan kunci membutuhkan layanan server yang aman.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">1</span><div><strong>Verifikasi identitas</strong><small>Wajib ditangani oleh sistem autentikasi nyata.</small></div></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">2</span><div><strong>Penyimpanan aman</strong><small>Kunci privat tidak boleh disimpan di halaman statis.</small></div></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="staff-view" data-dashboard-view="audit-log" aria-labelledby="doctor-audit-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">PEMANTAUAN AKUN</span><h1 id="doctor-audit-title" tabindex="-1">Log audit</h1><p>Contoh aktivitas pada ruang kerja dokter.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Data simulasi.</strong> Daftar ini bukan log audit produksi dan tidak merekam aktivitas nyata.</span></p>
+        <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Aktivitas demo</h2><p>Contoh catatan yang ditampilkan untuk pratinjau.</p></div></div>
+          <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Waktu</th><th>Aktivitas</th><th>Modul</th><th>Status</th></tr></thead><tbody>
+            <tr><td>09.30</td><td><strong>Daftar pasien dibuka</strong></td><td>Pasien RME</td><td><span class="staff-pill">Tercatat (demo)</span></td></tr>
+            <tr><td>09.12</td><td><strong>Ringkasan kunjungan ditinjau</strong></td><td>RME</td><td><span class="staff-pill">Tercatat (demo)</span></td></tr>
+            <tr><td>08.45</td><td><strong>Sesi ruang kerja dibuka</strong></td><td>Akun</td><td><span class="staff-pill">Tercatat (demo)</span></td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+      <section class="staff-view" data-dashboard-view="security-profile" aria-labelledby="doctor-security-title" hidden>
+        <div class="staff-heading"><div><span class="staff-heading__eyebrow">KEAMANAN AKUN</span><h1 id="doctor-security-title" tabindex="-1">Profil keamanan</h1><p>Ringkasan pengaturan akun dokter demo.</p></div><div class="staff-heading__date">Hari ini<strong data-dashboard-date></strong></div></div>
+        <p class="staff-demo-banner"><span class="staff-demo-banner__icon" aria-hidden="true">ⓘ</span><span><strong>Profil demo.</strong> Status di halaman ini tidak mengatur autentikasi atau sesi sungguhan.</span></p>
+        <div class="staff-workspace staff-overview-workspace">
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Perlindungan akun</h2><p>Status autentikasi pada contoh ini.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">✓</span><div><strong>Kata sandi</strong><small>Akun dokter demo</small></div><span class="staff-pill">Aktif</span></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark staff-activity__mark--gold" aria-hidden="true">M</span><div><strong>MFA</strong><small>Belum terhubung ke autentikasi nyata</small></div><span class="staff-pill staff-pill--gold">Demo</span></div>
+            </div>
+          </section>
+          <section class="staff-panel"><div class="staff-panel__heading"><div><h2>Sesi akun</h2><p>Informasi perangkat hanya contoh.</p></div></div>
+            <div class="staff-activity">
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">⌂</span><div><strong>Browser saat ini</strong><small>Sesi lokal demo</small></div><span class="staff-pill">Aktif</span></div>
+              <div class="staff-activity__item"><span class="staff-activity__mark" aria-hidden="true">↗</span><div><strong>Perangkat lain</strong><small>Tidak ada data perangkat nyata</small></div><span class="staff-pill">—</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
